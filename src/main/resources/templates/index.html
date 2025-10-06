@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Spring AI Chat</title>
+    <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+</head>
+<body>
+<main>
+    <h1>Spring AI Chat</h1>
+    <form method="post" action="/chat">
+        <label for="message">Your prompt</label>
+        <input id="message" name="message" type="text" placeholder="Say hi…" required/>
+        <button type="submit">Send</button>
+    </form>
+
+    <section th:if="${userMessage}">
+        <h3>You</h3>
+        <p th:text="${userMessage}">..</p>
+        <h3>Assistant</h3>
+        <pre style="white-space: pre-wrap" th:text="${assistantMessage}">..</pre>
+    </section>
+</main>
+</body>
+</html>
